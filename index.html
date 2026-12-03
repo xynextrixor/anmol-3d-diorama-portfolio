@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANMOL SINGH // AI, Data Science &amp; Web3 Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Asset Preloader -->
+    <div id="preloader" class="preloader" aria-live="polite">
+      <div class="preloader-inner">
+        <span class="mono-tag">[LOADING 3D DIORAMA LAYERS]</span>
+        <div class="preloader-percent" id="preloader-percent">000%</div>
+        <div class="preloader-bar">
+          <div class="preloader-fill" id="preloader-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fixed Three.js 3D Layered Diorama Canvas -->
+    <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+
+    <!-- Subtle Vignette & Film Grain Overlay for Depth & Readability -->
+    <div class="atmosphere-vignette" aria-hidden="true"></div>
+
+    <!-- Custom Crosshair Cursor (Desktop Fine Pointer) -->
+    <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+      <span class="cursor-ring"></span>
+      <span class="cursor-dot"></span>
+    </div>
+
+    <!-- Floating 3D Hotspot Inspect Tooltip -->
+    <div class="hotspot-tooltip" id="hero-hotspot-tooltip" aria-hidden="true">
+      <span class="mono-tag" id="hotspot-code">01 // THE ARCHITECT</span>
+      <strong class="hotspot-title" id="hotspot-title">Creative Dev &amp; Shader Craft</strong>
+      <span class="hotspot-action" id="hotspot-action">Click to view About ↓</span>
+    </div>
+
+    <!-- Fixed Top HUD Navigation -->
+    <header class="hud-nav">
+      <div class="hud-brand">
+        <a href="#hero" class="brand-link" data-magnetic>
+          <span class="mono-tag">[00]</span>
+          <span class="brand-name">ANMOL // XYNEXTRIXOR</span>
+        </a>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>WORLD + INDIA • AVAILABLE</span>
+        </div>
+      </div>
+
+      <nav class="hud-links" aria-label="Primary navigation">
+        <a href="#hero" class="nav-link" data-magnetic><span>01</span> SCENE</a>
+        <a href="#about" class="nav-link" data-magnetic><span>02</span> ABOUT</a>
+        <a href="#stack" class="nav-link" data-magnetic><span>03</span> STACK</a>
+        <a href="#works" class="nav-link" data-magnetic><span>04</span> WORKS</a>
+        <a href="#contact" class="nav-link" data-magnetic><span>05</span> CONTACT</a>
+      </nav>
+
+      <div class="hud-telemetry">
+        <span class="telemetry-item">Z <strong id="hud-zdepth">08.60</strong></span>
+        <span class="telemetry-divider">/</span>
+        <span class="telemetry-item">SCR <strong id="hud-scroll">000%</strong></span>
+      </div>
+    </header>
+
+    <!-- Scrollable Editorial Layers Synced to 3D Z-Space -->
+    <main id="smooth-content">
+      <!-- CHAPTER 01: 3D Layered Diorama Header (Subjects Glide Closer on Scroll) -->
+      <section id="hero" class="chapter chapter-hero" data-chapter="hero">
+        <div class="hero-sticky">
+          <div class="hero-top-meta">
+            <span class="glass-pill">[01] RENAISSANCE // CYBER DIORAMA</span>
+            <span class="glass-pill hide-mobile">HOVER FIGURES • CLICK FOR SPARKS • SCROLL TO CONVERGE</span>
+          </div>
+
+          <div class="hero-headline-block">
+            <p class="hero-kicker">ANMOL SINGH • B.TECH DATA SCIENCE &amp; FULL STACK</p>
+            <h1 class="hero-title">
+              <span class="line-mask">
+                <span class="line-inner">WHERE <em class="serif-italic">CLASSICAL</em></span>
+              </span>
+              <span class="line-mask">
+                <span class="line-inner">CRAFT MEETS <span class="neon-text">CODE</span></span>
+              </span>
+            </h1>
+          </div>
+
+          <div class="hero-bottom-bar">
+            <div class="hero-controls-left">
+              <div class="scroll-progress-badge">
+                <span class="mono-tag">CONVERGENCE</span>
+                <span id="hero-converge-readout">000%</span>
+              </div>
+
+              <button type="button" class="depth-toggle-btn" id="depth-toggle-btn" data-magnetic>
+                <span class="mono-tag">3D DEPTH</span>
+                <span id="depth-toggle-label">NORMAL</span>
+              </button>
+            </div>
+
+            <a href="#about" class="scroll-cue" data-magnetic>
+              <span>SCROLL CLOSER</span>
+              <span class="scroll-cue-line"><span class="scroll-cue-pulse"></span></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 02: Open-Mind Split Portrait + Orbiting Language Medallions -->
+      <section id="about" class="chapter chapter-about" data-chapter="about">
+        <div class="about-sticky">
+          <div class="chapter-card about-card" id="about-card">
+            <div class="about-header-row">
+              <span class="mono-tag">[02 // ABOUT THE ARCHITECT]</span>
+              <span class="about-loc-pill">
+                MIND OPEN <strong id="about-open-readout">000%</strong>
+              </span>
+            </div>
+
+            <!-- Interactive Mode Switcher -->
+            <div class="about-tabs" role="tablist" aria-label="About details">
+              <button
+                type="button"
+                class="about-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-about-tab="story"
+                data-magnetic
+              >
+                <span>01</span> INTRO
+              </button>
+              <button
+                type="button"
+                class="about-tab"
+                role="tab"
+                aria-selected="false"
+                data-about-tab="disciplines"
+                data-magnetic
+              >
+                <span>02</span> DISCIPLINES
+              </button>
+              <button
+                type="button"
+                class="about-tab"
+                role="tab"
+                aria-selected="false"
+                data-about-tab="journey"
+                data-magnetic
+              >
+                <span>03</span> JOURNEY
+              </button>
+            </div>
+
+            <!-- Panel 1: Kinetic Typography Intro -->
+            <div class="about-panel is-active" data-about-panel="story">
+              <h2 class="about-kinetic-title">
+                <span class="kinetic-line">I&rsquo;M <em class="serif-italic">ANMOL</em></span>
+                <span class="kinetic-line">BUILDING AI, WEB &amp;</span>
+                <span class="kinetic-line"><span class="neon-text">SMART</span> SYSTEMS<span class="neon-text">.</span></span>
+              </h2>
+              <p class="section-body">
+                I am <strong>Anmol Singh</strong>, a B.Tech Data Science student passionate about
+                building intelligent systems, modern web apps, and full-stack blockchain
+                solutions—combining software engineering with AI, DSA, Linux automation, graphic
+                design, and video editing.
+              </p>
+              <div class="stat-row">
+                <div class="stat-box">
+                  <span class="stat-val">26<small>+</small></span>
+                  <span class="stat-label">STACK NODES</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-val">AI<small>+</small></span>
+                  <span class="stat-label">DATA SCIENCE</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-val">06<small>+</small></span>
+                  <span class="stat-label">FEATURED BUILDS</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Disciplines -->
+            <div class="about-panel" data-about-panel="disciplines" hidden>
+              <h2 class="section-heading">
+                Data Science, <em class="serif-italic">Web</em> &amp; Systems Craft.
+              </h2>
+              <div class="discipline-bars">
+                <div class="discipline-item">
+                  <div class="discipline-head">
+                    <span>AI, DATA SCIENCE &amp; PYTHON / ML</span>
+                    <span class="mono-tag">95%</span>
+                  </div>
+                  <div class="discipline-track">
+                    <span class="discipline-fill" style="--fill: 95%"></span>
+                  </div>
+                </div>
+                <div class="discipline-item">
+                  <div class="discipline-head">
+                    <span>FULL STACK, THREE.JS &amp; SYSTEM DESIGN</span>
+                    <span class="mono-tag">96%</span>
+                  </div>
+                  <div class="discipline-track">
+                    <span class="discipline-fill" style="--fill: 96%"></span>
+                  </div>
+                </div>
+                <div class="discipline-item">
+                  <div class="discipline-head">
+                    <span>BLOCKCHAIN, C++ / OPENGL &amp; VISUAL DESIGN</span>
+                    <span class="mono-tag">92%</span>
+                  </div>
+                  <div class="discipline-track">
+                    <span class="discipline-fill" style="--fill: 92%"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="process-steps">
+                <span class="process-pill"><b>01</b> DSA &amp; LOGIC</span>
+                <span class="process-arrow">&rarr;</span>
+                <span class="process-pill"><b>02</b> AI &amp; ARCHITECTURE</span>
+                <span class="process-arrow">&rarr;</span>
+                <span class="process-pill"><b>03</b> VISUAL POLISH</span>
+              </div>
+            </div>
+
+            <!-- Panel 3: Journey -->
+            <div class="about-panel" data-about-panel="journey" hidden>
+              <h2 class="section-heading">
+                Education &amp; <em class="serif-italic">Engineering</em> Log.
+              </h2>
+              <div class="journey-list">
+                <div class="journey-item">
+                  <span class="mono-tag">PRESENT</span>
+                  <div>
+                    <strong>B.Tech Data Science @ University</strong>
+                    <p>Focusing on core CS, Algorithms, System Design, Machine Learning &amp; modern Web Technologies.</p>
+                  </div>
+                </div>
+                <div class="journey-item">
+                  <span class="mono-tag">FOCUS</span>
+                  <div>
+                    <strong>AI, Full Stack &amp; Blockchain Smart Contracts</strong>
+                    <p>Shipping collaborative platforms, Web3 wallets, real-time compilers, and OpenGL engines.</p>
+                  </div>
+                </div>
+                <div class="journey-item">
+                  <span class="mono-tag">CREATIVE</span>
+                  <div>
+                    <strong>Linux Automation, Graphic Design &amp; Video Editing</strong>
+                    <p>Blending low-level Linux workflows with pro visual storytelling and motion editing.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          <div class="about-actions">
+            <a href="#stack" class="about-btn-primary" data-magnetic>EXPLORE ARSENAL &darr;</a>
+            <a href="#contact" class="about-btn-ghost" data-magnetic>START A PROJECT &rarr;</a>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 03: Tech Stack (tech-computer, prop-keyboard, prop-cube fly closer) -->
+      <section id="stack" class="chapter chapter-split chapter-right" data-chapter="stack">
+        <div class="chapter-card">
+          <span class="mono-tag">[03 // TECH ARSENAL]</span>
+          <h2 class="section-heading">
+            Ancient discipline, <em class="serif-italic">modern</em> stack.
+          </h2>
+          <p class="section-body">
+            From Python ML pipelines and C++ OpenGL engines to TypeScript, React, Solidity smart
+            contracts, and Three.js shaders—built for real-world speed and clarity.
+          </p>
+          <div class="stack-grid">
+            <div class="stack-chip"><span>01</span> Python / TensorFlow / AI</div>
+            <div class="stack-chip"><span>02</span> TypeScript / React / Next.js</div>
+            <div class="stack-chip"><span>03</span> C++ / OpenGL / DSA</div>
+            <div class="stack-chip"><span>04</span> Three.js / GSAP / WebGL</div>
+            <div class="stack-chip"><span>05</span> Node.js / WebSockets / MERN</div>
+            <div class="stack-chip"><span>06</span> Solidity / Web3 / Linux</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 04: Selected Works (work-frame.webp floating in 3D space) -->
+      <section id="works" class="chapter chapter-works" data-chapter="works">
+        <div class="works-header">
+          <span class="mono-tag">[04 // SELECTED WORKS]</span>
+          <h2 class="section-heading">
+            Works forged in <em class="serif-italic">code &amp; intelligence</em>.
+          </h2>
+        </div>
+
+        <div class="works-grid">
+          <article class="work-item" data-magnetic>
+            <div class="work-meta">
+              <span class="mono-tag">01 / VISUAL CANVAS</span>
+              <span class="work-year">GITHUB</span>
+            </div>
+            <h3 class="work-title">YUKTICANVAS PLATFORM</h3>
+            <p class="work-desc">
+              Collaborative visual workspace for diagrams, flowcharts, mind maps, wireframes, and
+              system designs with real-time sync and infinite vector canvas.
+            </p>
+            <div class="work-tags">
+              <span>Next.js</span><span>TypeScript</span><span>Supabase</span><span>MERN</span>
+            </div>
+            <div class="work-link-row">
+              <a
+                href="https://github.com/xynextrixor/Yukticanvas"
+                target="_blank"
+                rel="noreferrer"
+                class="work-repo-link"
+              >
+                VIEW REPO &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="work-item" data-magnetic>
+            <div class="work-meta">
+              <span class="mono-tag">02 / ONLINE COMPILER</span>
+              <span class="work-year">GITHUB</span>
+            </div>
+            <h3 class="work-title">LOFERYX</h3>
+            <p class="work-desc">
+              Ultra-fast collaborative online compiler for writing, executing, and sharing code in
+              real time across Python, JS, Java, C++, and C# with live cursors.
+            </p>
+            <div class="work-tags">
+              <span>React</span><span>TypeScript</span><span>Node.js</span><span>WebSockets</span>
+            </div>
+            <div class="work-link-row">
+              <a
+                href="https://github.com/xynextrixor/loferyx"
+                target="_blank"
+                rel="noreferrer"
+                class="work-repo-link"
+              >
+                VIEW REPO &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="work-item" data-magnetic>
+            <div class="work-meta">
+              <span class="mono-tag">03 / WEB3 WALLET</span>
+              <span class="work-year">GITHUB</span>
+            </div>
+            <h3 class="work-title">RIXORWALLET</h3>
+            <p class="work-desc">
+              Web3-enabled cryptocurrency wallet application for managing digital assets, sending
+              transactions, and tracking balances securely.
+            </p>
+            <div class="work-tags">
+              <span>React</span><span>Solidity</span><span>Web3.js</span><span>WalletConnect</span>
+            </div>
+            <div class="work-link-row">
+              <a
+                href="https://github.com/xynextrixor/rixorwallet"
+                target="_blank"
+                rel="noreferrer"
+                class="work-repo-link"
+              >
+                VIEW REPO &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="work-item" data-magnetic>
+            <div class="work-meta">
+              <span class="mono-tag">04 / GRAPHICS &amp; PHYSICS</span>
+              <span class="work-year">GITHUB</span>
+            </div>
+            <h3 class="work-title">C++ GAME ENGINE</h3>
+            <p class="work-desc">
+              High-performance native game engine built in C++ featuring custom OpenGL rendering,
+              physics simulation, and an optimized pipeline.
+            </p>
+            <div class="work-tags">
+              <span>C++</span><span>OpenGL</span><span>Physics Engine</span><span>Graphics</span>
+            </div>
+            <div class="work-link-row">
+              <a
+                href="https://github.com/xynextrixor/Game-engine"
+                target="_blank"
+                rel="noreferrer"
+                class="work-repo-link"
+              >
+                VIEW REPO &rarr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAPTER 05: Engineering Philosophy (code-scroll.webp flies closer) -->
+      <section id="philosophy" class="chapter chapter-split chapter-left" data-chapter="philosophy">
+        <div class="chapter-card">
+          <span class="mono-tag">[05 // THE CODEX]</span>
+          <h2 class="section-heading">
+            Code treated as <em class="serif-italic">systems</em> art.
+          </h2>
+          <p class="section-body">
+            From Data Structures &amp; System Design to Linux automation and motion editing, I focus
+            on shipping tools that combine technical rigor with bold visual personality.
+          </p>
+          <ul class="codex-list">
+            <li><span class="neon-dot"></span> B.Tech Data Science &amp; AI problem solving</li>
+            <li><span class="neon-dot"></span> Full-stack TypeScript, Web3 &amp; C++ graphics</li>
+            <li><span class="neon-dot"></span> Pro graphic design, Linux workflows &amp; motion craft</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CHAPTER 06: Contact Signal (contact-signal.webp reaching hands converge at center) -->
+      <section id="contact" class="chapter chapter-contact" data-chapter="contact">
+        <div class="contact-card">
+          <span class="mono-tag">[06 // INITIATE SIGNAL]</span>
+          <h2 class="contact-title">
+            Let&rsquo;s build something <em class="serif-italic neon-text">unforgettable</em>.
+          </h2>
+          <p class="section-body">
+            Available for AI/Data Science engineering, full-stack web builds, Web3 products, and
+            creative interactive collaborations.
+          </p>
+          <div class="contact-actions">
+            <a href="mailto:anmolsin1124@gmail.com" class="cta-primary" data-magnetic>
+              ANMOLSIN1124@GMAIL.COM &rarr;
+            </a>
+            <div class="social-links">
+              <a
+                href="https://github.com/xynextrixor"
+                target="_blank"
+                rel="noreferrer"
+                class="social-link"
+                data-magnetic
+              >
+                GITHUB (@XYNEXTRIXOR)
+              </a>
+              <a
+                href="https://www.linkedin.com/in/anmol1992"
+                target="_blank"
+                rel="noreferrer"
+                class="social-link"
+                data-magnetic
+              >
+                LINKEDIN
+              </a>
+              <a
+                href="https://github.com/xynextrixor?tab=repositories"
+                target="_blank"
+                rel="noreferrer"
+                class="social-link"
+                data-magnetic
+              >
+                ALL REPOS
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

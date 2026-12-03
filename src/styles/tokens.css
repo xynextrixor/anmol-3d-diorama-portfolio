@@ -1,0 +1,31 @@
+:root {
+  /* Cream-Green Botanical + Neon-Pop Palette */
+  --bg-void: #dde5d4;
+  --bg-card: rgba(244, 247, 239, 0.84);
+  --bg-card-solid: #eef2e6;
+  --ink-cream: #152017;
+  --ink-hero: #fcfaf2;
+  --ink-muted: #465649;
+  --accent-neon: #e6007a;
+  --accent-neon-soft: rgba(230, 0, 122, 0.14);
+  --accent-gold: #9a7018;
+  --border-subtle: rgba(21, 32, 23, 0.16);
+  --border-neon: rgba(230, 0, 122, 0.48);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Spacing & Layout */
+  --gutter: clamp(1.1rem, 4vw, 3.75rem);
+  --nav-height: 64px;
+
+  /* Z-Layers */
+  --z-canvas: 0;
+  --z-vignette: 2;
+  --z-content: 10;
+  --z-nav: 30;
+  --z-cursor: 50;
+  --z-preloader: 90;
+}
